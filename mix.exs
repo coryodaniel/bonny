@@ -60,7 +60,7 @@ defmodule Bonny.MixProject do
 
   defp deps do
     [
-      {:inflex, "~> 2.0"},
+      {:inflex28, "~> 2.1"},
       {:jason, "~> 1.1"},
       {:k8s, "~> 2.0"},
       {:owl, "~> 0.13.0", runtime: false},
