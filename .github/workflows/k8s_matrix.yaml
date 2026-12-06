@@ -21,6 +21,10 @@ jobs:
       - name: Setup Mise JDX
         id: mise
         run: |
+          # Let mise download Hex.pm's prebuilt OTP for this Ubuntu release
+          # instead of compiling it; mise does not detect every release itself.
+          . /etc/os-release
+          export MISE_ERLANG_PRECOMPILED_OS="ubuntu-$VERSION_ID"
           curl https://mise.run | sh
           echo "$HOME/.local/share/mise/bin" >> $GITHUB_PATH
           echo "$HOME/.local/share/mise/shims" >> $GITHUB_PATH
@@ -56,3 +60,23 @@ jobs:
           max_attempts: 5
           command: |
             mise run integration-tests-ci
+
+      - name: Upload Coverage
+        uses: coverallsapp/github-action@v2
+        with:
+          file: cover/lcov.info
+          format: lcov
+          parallel: true
+          flag-name: k8s-${{ matrix.k8s_version }}
+
+  # The matrix jobs upload as parts of one parallel Coveralls build;
+  # this closes the build once all of them are done.
+  coveralls-finish:
+    needs: test
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close Coveralls Build
+        uses: coverallsapp/github-action@v2
+        with:
+          parallel-finished: true

@@ -53,14 +53,15 @@ defmodule Bonny.MixProject do
         "coveralls.travis": :test,
         "coveralls.github": :test,
         "coveralls.xml": :test,
-        "coveralls.json": :test
+        "coveralls.json": :test,
+        "coveralls.lcov": :test
       ]
     ]
   end
 
   defp deps do
     [
-      {:inflex, "~> 2.0"},
+      {:inflex28, "~> 2.1"},
       {:jason, "~> 1.1"},
       {:k8s, "~> 2.0"},
       {:owl, "~> 0.13.0", runtime: false},

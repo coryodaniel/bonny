@@ -108,7 +108,7 @@ defmodule Bonny.API.CRD do
       iex> Bonny.API.CRD.kind_to_names("SomeKind")
       %{singular: "somekind", plural: "somekinds", kind: "SomeKind", shortNames: []}
 
-    The `:inflex` library is used to generate the plural form.
+    The `:inflex28` library (an OTP 28 compatible fork of `:inflex`) is used to generate the plural form.
 
       iex> Bonny.API.CRD.kind_to_names("Hero")
       %{singular: "hero", plural: "heroes", kind: "Hero", shortNames: []}

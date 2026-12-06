@@ -6,7 +6,6 @@ defmodule Bonny.EventRecorder do
   use Agent
 
   alias Bonny.Event
-  require Logger
 
   @api_version "events.k8s.io/v1"
   @kind "Event"
