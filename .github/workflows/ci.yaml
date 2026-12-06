@@ -20,6 +20,10 @@ jobs:
       - name: Setup Mise JDX
         id: mise
         run: |
+          # Let mise download Hex.pm's prebuilt OTP for this Ubuntu release
+          # instead of compiling it; mise does not detect every release itself.
+          . /etc/os-release
+          export MISE_ERLANG_PRECOMPILED_OS="ubuntu-$VERSION_ID"
           curl https://mise.run | sh
           echo "$HOME/.local/share/mise/bin" >> $GITHUB_PATH
           echo "$HOME/.local/share/mise/shims" >> $GITHUB_PATH
