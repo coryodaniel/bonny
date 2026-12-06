@@ -95,5 +95,5 @@ env = { TEST_WAIT_TIMEOUT = 10000, BONNY_POD_NAMESPACE="default" }
 description = "Run integration tests on CI"
 depends = ["load-manifest"]
 run = [
-  "mise x elixir erlang rebar -- mix coveralls.github --include integration --timeout 12000",
+  "mise x elixir erlang rebar -- mix coveralls.lcov --include integration --timeout 12000",
 ]

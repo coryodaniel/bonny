@@ -53,7 +53,8 @@ defmodule Bonny.MixProject do
         "coveralls.travis": :test,
         "coveralls.github": :test,
         "coveralls.xml": :test,
-        "coveralls.json": :test
+        "coveralls.json": :test,
+        "coveralls.lcov": :test
       ]
     ]
   end

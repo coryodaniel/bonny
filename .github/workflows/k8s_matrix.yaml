@@ -60,3 +60,23 @@ jobs:
           max_attempts: 5
           command: |
             mise run integration-tests-ci
+
+      - name: Upload Coverage
+        uses: coverallsapp/github-action@v2
+        with:
+          file: cover/lcov.info
+          format: lcov
+          parallel: true
+          flag-name: k8s-${{ matrix.k8s_version }}
+
+  # The matrix jobs upload as parts of one parallel Coveralls build;
+  # this closes the build once all of them are done.
+  coveralls-finish:
+    needs: test
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close Coveralls Build
+        uses: coverallsapp/github-action@v2
+        with:
+          parallel-finished: true
